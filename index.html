@@ -362,34 +362,70 @@ Khi chữ "Tại sao" rỗng tuếch, không một giải pháp "Làm thế nào
 <hr>
 <p class="subtle">© Nguyen Tuan Kiet</p>
 </div>
-<script>
+</body>
+  <script>
+// Tắt cơ chế tự nhảy vị trí mặc định của trình duyệt để JS chủ động điều khiển chính xác
+if ('scrollRestoration' in history) {
+  history.scrollRestoration = 'manual';
+}
+
 function setLang(lang) {
-document.body.className = 'lang-' + lang;
-document.getElementById('btn-en').className = (lang === 'en' ? 'active' : '');
-document.getElementById('btn-vi').className = (lang === 'vi' ? 'active' : '');
-localStorage.setItem('preferredLang', lang);
+  document.body.className = 'lang-' + lang;
+  document.getElementById('btn-en').className = (lang === 'en' ? 'active' : '');
+  document.getElementById('btn-vi').className = (lang === 'vi' ? 'active' : '');
+  localStorage.setItem('preferredLang', lang);
 }
-function showSection(sectionId) {
-const sections = document.querySelectorAll('section');
-sections.forEach(sec => sec.classList.remove('active'));
-const target = document.getElementById(sectionId);
-if (target) target.classList.add('active');
-const links = document.querySelectorAll('.sidebar a');
-links.forEach(link => link.classList.remove('active-link'));
-const activeLink = document.getElementById('link-' + sectionId);
-if (activeLink) activeLink.classList.add('active-link');
-window.scrollTo(0, 0);
+
+function scrollToTarget(targetElementId) {
+  const currentLang = document.body.classList.contains('lang-vi') ? 'vi' : 'en';
+  const el = (currentLang === 'vi' && document.getElementById(targetElementId + '-vi')) 
+             ? document.getElementById(targetElementId + '-vi') 
+             : document.getElementById(targetElementId);
+             
+  if (el) {
+    const yOffset = -40; // Khoảng thở phía trên tiêu đề
+    const y = el.getBoundingClientRect().top + window.scrollY + yOffset;
+    window.scrollTo({ top: y, behavior: 'smooth' });
+  }
 }
+
+function showSection(sectionId, targetElementId = null) {
+  const sections = document.querySelectorAll('section');
+  sections.forEach(sec => sec.classList.remove('active'));
+  
+  const target = document.getElementById(sectionId);
+  if (target) target.classList.add('active');
+  
+  const links = document.querySelectorAll('.sidebar a');
+  links.forEach(link => link.classList.remove('active-link'));
+  
+  const activeLink = document.getElementById('link-' + sectionId);
+  if (activeLink) activeLink.classList.add('active-link');
+
+  if (targetElementId) {
+    // Chờ 250ms để tab Reflections mở hoàn toàn và ảnh tải xong rồi mới cuộn chính xác
+    setTimeout(() => scrollToTarget(targetElementId), 250);
+  } else {
+    window.scrollTo(0, 0);
+  }
+}
+
 function handleRoute() {
-const hash = window.location.hash.replace('#', '') || 'home';
-showSection(hash);
+  const hash = window.location.hash.replace('#', '') || 'home';
+  if (hash.startsWith('reflection-')) {
+    showSection('reflections', hash);
+  } else {
+    showSection(hash);
+  }
 }
+
 window.addEventListener('hashchange', handleRoute);
 window.addEventListener('load', () => {
-const savedLang = localStorage.getItem('preferredLang') || 'en';
-setLang(savedLang);
-handleRoute();
+  const savedLang = localStorage.getItem('preferredLang') || 'en';
+  setLang(savedLang);
+  handleRoute();
 });
+
 function navigateTo(id) { window.location.hash = id; }
 </script>
 </body>
