@@ -825,11 +825,6 @@ function handleRoute() {
   const hash = window.location.hash.replace('#', '') || 'home';
   if (hash.startsWith('reflection-')) {
     showSection('reflections', hash);
-  } else if (hash.startsWith('insight-')) {
-    showSection('body-of-work', hash);
-    if (typeof switchBowPanel === 'function') {
-      switchBowPanel('deep-insights');
-    }
   } else if (hash.startsWith('bow-')) {
     const tabName = hash.replace('bow-', '');
     showSection('body-of-work');
@@ -838,3 +833,15 @@ function handleRoute() {
     showSection(hash);
   }
 }
+
+window.addEventListener('hashchange', handleRoute);
+window.addEventListener('load', () => {
+  const savedLang = localStorage.getItem('preferredLang') || 'en';
+  setLang(savedLang);
+  handleRoute();
+});
+
+function navigateTo(id) { window.location.hash = id; }
+</script>
+</body>
+</html>
