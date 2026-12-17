@@ -625,7 +625,7 @@ hr { margin: 50px 0; border: none; border-top: 1px solid #eee; }
       <div id="panel-deep-insights-vi" class="bow-panel active">
         <h3>Chuyên sâu</h3>
         <p class="subtle">Các bài viết dài và luận giải nền tảng.</p>
-        <article id="insight-01-vi" class="deep-insight-item">
+        <article id="insight-01" class="deep-insight-item">
       <p class="subtle" style="text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 0.4rem;">Deep Insight #01</p>
       <h4>Thánh Bản Ngã &mdash; Cái tôi vi tế</h4>
 
@@ -842,6 +842,39 @@ window.addEventListener('load', () => {
 });
 
 function navigateTo(id) { window.location.hash = id; }
+</script>
+<script>
+  (function () {
+    function openInsightFromHash() {
+      const hash = window.location.hash.replace('#', '');
+      if (!hash.startsWith('insight-')) return;
+
+      const bowSection = document.getElementById('body-of-work');
+      if (bowSection) {
+        document.querySelectorAll('section').forEach(sec => sec.classList.remove('active'));
+        bowSection.classList.add('active');
+      }
+
+      document.querySelectorAll('.sidebar a').forEach(a => a.classList.remove('active-link'));
+      const navLink = document.getElementById('link-body-of-work');
+      if (navLink) navLink.classList.add('active-link');
+
+      if (typeof switchBowPanel === 'function') {
+        switchBowPanel('deep-insights');
+      }
+
+      setTimeout(function () {
+        const articles = document.querySelectorAll('#' + hash);
+        const visibleArticle = Array.from(articles).find(el => el.offsetParent !== null) || articles[0];
+        if (visibleArticle) {
+          visibleArticle.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      }, 300);
+    }
+
+    window.addEventListener('load', openInsightFromHash);
+    window.addEventListener('hashchange', openInsightFromHash);
+  })();
 </script>
 </body>
 </html>
