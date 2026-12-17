@@ -826,22 +826,13 @@ function handleRoute() {
   if (hash.startsWith('reflection-')) {
     showSection('reflections', hash);
   } else if (hash.startsWith('insight-')) {
-    showSection('body-of-work');
+    showSection('body-of-work', hash);
     if (typeof switchBowPanel === 'function') {
       switchBowPanel('deep-insights');
-    }
-    const target = document.getElementById(hash);
-    if (target) {
-      setTimeout(() => target.scrollIntoView({ behavior: 'smooth', block: 'start' }), 300);
     }
   } else if (hash.startsWith('bow-')) {
     const tabName = hash.replace('bow-', '');
     showSection('body-of-work');
-    switchBowPanel(tabName);
-  } else {
-    showSection(hash);
-  }
-}
     switchBowPanel(tabName);
   } else {
     showSection(hash);
