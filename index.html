@@ -907,10 +907,22 @@ function handleRoute() {
   const hash = window.location.hash.replace('#', '') || 'home';
   if (hash.startsWith('reflection-')) {
     showSection('reflections', hash);
-  } else if (hash.startsWith('bow-')) {
+ } else if (hash.startsWith('bow-')) {
     const tabName = hash.replace('bow-', '');
     showSection('body-of-work');
     switchBowPanel(tabName);
+  } else if (hash.startsWith('insight-')) {
+    showSection('body-of-work');
+    if (typeof switchBowPanel === 'function') {
+      switchBowPanel('deep-insights');
+    }
+    setTimeout(function () {
+      const candidates = Array.from(document.querySelectorAll('#' + hash));
+      const visibleEl = candidates.find(el => el.offsetParent !== null) || candidates[0];
+      if (visibleEl) {
+        visibleEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }, 250);
   } else {
     showSection(hash);
   }
