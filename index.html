@@ -925,31 +925,5 @@ window.addEventListener('load', () => {
 
 function navigateTo(id) { window.location.hash = id; }
 </script>
-<script>
-  function scrollToInsightHash() {
-    const hash = window.location.hash;
-    if (!hash || !hash.startsWith('#insight-')) return;
-
-    // 1. Mở đúng tab Deep Insights nếu đang ẩn
-    const activeLang = document.querySelector('[lang="vi"]')?.offsetParent !== null ? 'vi' : 'en';
-    const panelId = activeLang === 'vi' ? 'panel-deep-insights-vi' : 'panel-deep-insights';
-    const panel = document.getElementById(panelId);
-    if (panel) {
-      document.querySelectorAll('.bow-panel').forEach(p => p.classList.remove('active'));
-      panel.classList.add('active');
-    }
-
-    // 2. Tìm đúng bài insight đang nằm trong ngôn ngữ HIỆN THỊ (tránh trùng id giữa EN và VI)
-    const target = document.querySelector(`[lang="${activeLang}"] ${hash}`) || document.querySelector(hash);
-    if (target) {
-      setTimeout(() => {
-        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      }, 150);
-    }
-  }
-
-  window.addEventListener('DOMContentLoaded', scrollToInsightHash);
-  window.addEventListener('hashchange', scrollToInsightHash);
-</script>
 </body>
 </html>
