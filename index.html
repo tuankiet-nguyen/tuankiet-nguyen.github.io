@@ -1142,7 +1142,7 @@ function handleRoute() {
       switchBowPanel('deep-insights');
     }
     setTimeout(function () {
-      const candidates = Array.from(document.querySelectorAll('#' + hash));
+      const candidates = Array.from(document.querySelectorAll(`[id="${hash}"], [data-anchor="${hash}"]`));
       const visibleEl = candidates.find(el => el.offsetParent !== null) || candidates[0];
       if (visibleEl) {
         visibleEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
